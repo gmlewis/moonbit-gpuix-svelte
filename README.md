@@ -258,6 +258,8 @@ runtime/test-bootstrap.ts   synchronous launcher for headless tests
 examples/demo/              the demo app and its self-tests
 examples/demo/standalone.ts package entry that carries the app metadata/icon
 scripts/build-app.ts        copies the MoonBit output and runs gpuix-svelte/build
+test-all.sh                 fmt/info, tests
+update.sh                   install, registry update, fmt/info, tests
 assets/                     the mascot/app icon (1024×1024)
 ```
 
