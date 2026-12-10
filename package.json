@@ -1,0 +1,21 @@
+{
+  "name": "moonbit-gpuix-svelte",
+  "private": true,
+  "type": "module",
+  "description": "Runtime and demo for the experimental MoonBit gpuix-svelte bindings",
+  "scripts": {
+    "build": "moon build --target js",
+    "build:release": "moon build --target js --release",
+    "check": "moon check --target js",
+    "demo": "moon build --target js && bunx gpuix-svelte --bun runtime/run.ts _build/js/debug/build/examples/demo/demo.js",
+    "demo:release": "moon build --target js --release && bunx gpuix-svelte --bun runtime/run.ts _build/js/release/build/examples/demo/demo.js",
+    "demo:test": "moon build --target js && bunx gpuix-svelte --bun runtime/test-bootstrap.ts _build/js/debug/build/examples/demo/demo.js"
+  },
+  "dependencies": {
+    "gpuix-svelte": "^0.6.0"
+  },
+  "packageManager": "bun@1.4.5",
+  "engines": {
+    "bun": ">=1.4.0"
+  }
+}

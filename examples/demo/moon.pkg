@@ -1,0 +1,5 @@
+import {
+  "gmlewis/gpuix-svelte" @gpuix,
+}
+
+pkgtype(kind: "executable")

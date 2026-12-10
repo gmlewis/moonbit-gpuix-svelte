@@ -1,0 +1,368 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "gmlewis/gpuix-svelte"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn activate_window() -> Unit
+
+pub fn app_info() -> String
+
+pub fn automation_launch(String, (AutomationApp?) -> Unit) -> Unit
+
+pub fn blur() -> Unit
+
+pub fn build_app(String, (String) -> Unit) -> Unit
+
+pub fn build_manifest(String) -> String
+
+pub fn button(String, on_click? : ((Event) -> Unit)?) -> Node
+
+pub fn check_for_update(options? : String, (UpdateInfo?) -> Unit) -> Unit
+
+pub fn clear_selection() -> Unit
+
+pub fn code_view(String, language? : String) -> Node
+
+pub fn compare_versions(String, String) -> Int32
+
+pub fn cycle_debug_overlay() -> String
+
+pub fn debug_overlay() -> String
+
+pub fn debug_overlay_stats() -> String
+
+pub fn diff_view(String) -> Node
+
+pub fn div(children? : Array[Node]) -> Node
+
+pub fn el(String) -> Node
+
+pub fn elements_at(Double, Double) -> Array[Int32]
+
+pub fn find_ranges(String, String, case_sensitive? : Bool, whole_word? : Bool) -> Array[(Int32, Int32)]
+
+pub fn focus_element(String) -> Unit
+
+pub fn focus_next() -> Unit
+
+pub fn focus_next_within(String) -> Unit
+
+pub fn focus_previous() -> Unit
+
+pub fn focus_previous_within(String) -> Unit
+
+pub fn focused_test_id() -> String
+
+pub fn generate_keys() -> String
+
+pub fn gpui_events() -> Array[String]
+
+pub fn img(String, width? : Int32, height? : Int32) -> Node
+
+pub fn input(String, on_change? : ((Event) -> Unit)?) -> Node
+
+pub fn is_gpuix() -> Bool
+
+pub fn is_public_key(String) -> Bool
+
+pub fn is_terminal() -> Bool
+
+pub fn is_test_mode() -> Bool
+
+pub fn is_version(String) -> Bool
+
+pub fn markdown_view(String) -> Node
+
+pub fn media_query(String) -> Bool
+
+pub fn minimize_window() -> Unit
+
+pub fn mount(() -> Node, options? : MountOptions) -> Unit
+
+pub fn notify() -> Unit
+
+pub fn on_selection_change((Event) -> Unit) -> () -> Unit
+
+pub fn on_window_key(String, (Event) -> Unit) -> () -> Unit
+
+pub fn popover(Array[Node], Array[Node], Bool, (Event) -> Unit, side? : String, align? : String, gap? : Int32, position? : @json.Json?, style? : String, test_id? : String) -> Node
+
+pub fn portal(Array[Node]) -> Node
+
+pub fn prompt_for_paths(String, (Array[String]) -> Unit) -> Unit
+
+pub fn raw_call(String, args_json? : String) -> String
+
+pub fn raw_call_async(String, String, (String) -> Unit) -> Unit
+
+pub fn register_font(Bytes) -> Unit
+
+pub fn render_component(String, options? : MountOptions, cb? : (String) -> Unit) -> Unit
+
+pub fn render_hot(String, options? : MountOptions, cb? : (String) -> Unit) -> Unit
+
+pub fn reset_css_var(String) -> Unit
+
+pub fn reset_debug_overlay_stats() -> Unit
+
+pub fn scroll_into_view(String) -> Unit
+
+pub fn scroller(Array[Node], gap? : Int32, pad? : String, grow? : Double, scroll? : Bool, follow? : Bool, virtual_list? : Bool, estimate? : Int32, test_id? : String) -> Node
+
+pub fn selected_text() -> String
+
+pub fn set_css_var(String, String) -> Unit
+
+pub fn set_css_vars(Array[(String, String)]) -> Unit
+
+pub fn set_debug_overlay(String) -> String
+
+pub fn set_image(String, Bytes) -> Unit
+
+pub fn set_image_pixels(String, Int32, Int32, Bytes, format? : String) -> Unit
+
+pub fn set_keyboard_focus_dim(Bool) -> Unit
+
+pub fn set_window_title(String) -> Unit
+
+pub fn sign_manifest(String, String) -> String
+
+pub fn start_interval(Int32, () -> Unit) -> Int32
+
+pub fn start_timeout(Int32, () -> Unit) -> Int32
+
+pub fn stop_interval(Int32) -> Unit
+
+pub fn stop_timeout(Int32) -> Unit
+
+pub fn test_all_text() -> Array[String]
+
+pub fn test_check(String, String, String) -> Bool
+
+pub fn test_click(String) -> Unit
+
+pub fn test_finish(String, Int32) -> Unit
+
+pub fn test_mount(width? : Int32, height? : Int32) -> Unit
+
+pub fn test_press(String) -> Unit
+
+pub fn test_screenshot(String) -> Unit
+
+pub fn test_settle() -> Unit
+
+pub fn test_tree() -> String
+
+pub fn test_type(String) -> Unit
+
+pub fn text(String) -> Node
+
+pub fn text_view(String) -> Node
+
+pub fn textarea(String, on_change? : ((Event) -> Unit)?) -> Node
+
+pub fn to_gpui_event(String) -> String
+
+pub fn toggle_fullscreen() -> Unit
+
+pub fn tooltip(Array[Node], String, side? : String, align? : String, gap? : Int32, delay? : Int32, open? : Bool?, style? : String, test_id? : String) -> Node
+
+pub fn verify_manifest(String, String) -> Bool
+
+pub fn window_insets_json() -> String
+
+pub fn window_size() -> (Int32, Int32)
+
+pub fn zoom_window() -> Unit
+
+// Errors
+
+// Types and methods
+pub enum AttrValue {
+  Str(String)
+  Int(Int32)
+  Float(Double)
+  Bool(Bool)
+  Json(@json.Json)
+}
+
+pub struct AutomationApp {
+  id : Int32
+}
+pub fn AutomationApp::call(Self, String, args_json? : String, (String) -> Unit) -> Unit
+pub fn AutomationApp::close(Self) -> Unit
+
+pub struct Element {
+  tag : String
+  attrs : Array[(String, AttrValue)]
+  events : Array[(String, (Event) -> Unit)]
+  children : Array[Node]
+  content : Array[Node]
+}
+
+pub struct Event {
+  mut type_ : String
+  mut key : String
+  mut key_char : String
+  mut value : String
+  mut button : Int32
+  mut click_count : Int32
+  mut x : Double
+  mut y : Double
+  mut width : Double
+  mut height : Double
+  mut delta_x : Double
+  mut delta_y : Double
+  mut editing : Bool
+  mut is_held : Bool
+  mut shift : Bool
+  mut ctrl : Bool
+  mut alt : Bool
+  mut cmd : Bool
+  mut paths : Array[String]
+  mut prevented : Bool
+  mut stopped : Bool
+}
+pub fn Event::action_json(Self) -> String
+pub fn Event::empty() -> Self
+pub fn Event::from_json(String) -> Self
+pub fn Event::is_editing(Self) -> Bool
+pub fn Event::kind(Self) -> String
+pub fn Event::prevent_default(Self) -> Unit
+pub fn Event::stop_propagation(Self) -> Unit
+
+pub struct MountOptions {
+  mut auto_start : Bool
+  mut window_title : String
+  mut width : Int32
+  mut height : Int32
+  mut min_width : Int32
+  mut min_height : Int32
+  mut resizable : Bool
+  mut fullscreen : Bool
+  mut terminal : Bool
+  mut titlebar : String
+  mut tab_navigation : Bool
+  mut keyboard_focus_dim : Bool
+  mut debug_overlay : String
+  mut root_style : String
+  mut app_name : String
+  mut app_identifier : String
+  mut app_version : String
+}
+pub fn MountOptions::app(Self, String, String, version? : String) -> Self
+pub fn MountOptions::auto_start(Self, Bool) -> Self
+pub fn MountOptions::debug_overlay(Self, String) -> Self
+pub fn MountOptions::default() -> Self
+pub fn MountOptions::fullscreen(Self, Bool) -> Self
+pub fn MountOptions::keyboard_focus_dim(Self, Bool) -> Self
+pub fn MountOptions::min_size(Self, Int32, Int32) -> Self
+pub fn MountOptions::resizable(Self, Bool) -> Self
+pub fn MountOptions::root_style(Self, String) -> Self
+pub fn MountOptions::size(Self, Int32, Int32) -> Self
+pub fn MountOptions::tab_navigation(Self, Bool) -> Self
+pub fn MountOptions::terminal(Self, Bool) -> Self
+pub fn MountOptions::title(Self, String) -> Self
+pub fn MountOptions::titlebar(Self, String) -> Self
+pub fn MountOptions::to_json(Self) -> String
+
+pub enum Node {
+  Element(Element)
+  Text(String)
+}
+pub fn Node::attr(Self, String, String) -> Self
+pub fn Node::attr_value(Self, String, AttrValue) -> Self
+pub fn Node::child(Self, Self) -> Self
+pub fn Node::children(Self, Array[Self]) -> Self
+pub fn Node::class(Self, String) -> Self
+pub fn Node::content_child(Self, Self) -> Self
+pub fn Node::on(Self, String, (Event) -> Unit) -> Self
+pub fn Node::on_aux_click(Self, (Event) -> Unit) -> Self
+pub fn Node::on_change(Self, (Event) -> Unit) -> Self
+pub fn Node::on_click(Self, (Event) -> Unit) -> Self
+pub fn Node::on_key_down(Self, (Event) -> Unit) -> Self
+pub fn Node::on_mouse_enter(Self, (Event) -> Unit) -> Self
+pub fn Node::on_mouse_leave(Self, (Event) -> Unit) -> Self
+pub fn Node::sty(Self, Style) -> Self
+pub fn Node::style(Self, String) -> Self
+pub fn Node::tab_index(Self, Int32) -> Self
+pub fn Node::test_id(Self, String) -> Self
+pub fn Node::to_json(Self, Map[String, (Event) -> Unit], String) -> @json.Json
+
+pub struct Style {
+  base : Array[(String, String)]
+  hover : Array[(String, String)]
+  active : Array[(String, String)]
+  focus : Array[(String, String)]
+}
+pub fn Style::active_css(Self) -> String
+pub fn Style::active_decl(Self, String, String) -> Self
+pub fn Style::align(Self, String) -> Self
+pub fn Style::base_css(Self) -> String
+pub fn Style::basis(Self, String) -> Self
+pub fn Style::bg(Self, String) -> Self
+pub fn Style::border(Self, String) -> Self
+pub fn Style::color(Self, String) -> Self
+pub fn Style::cursor(Self, String) -> Self
+pub fn Style::direction(Self, String) -> Self
+pub fn Style::display(Self, String) -> Self
+pub fn Style::focus_css(Self) -> String
+pub fn Style::focus_decl(Self, String, String) -> Self
+pub fn Style::font_size(Self, Int32) -> Self
+pub fn Style::font_weight(Self, Int32) -> Self
+pub fn Style::gap(Self, Int32) -> Self
+pub fn Style::grow(Self, Double) -> Self
+pub fn Style::height(Self, String) -> Self
+pub fn Style::hover_css(Self) -> String
+pub fn Style::hover_decl(Self, String, String) -> Self
+pub fn Style::justify(Self, String) -> Self
+pub fn Style::margin(Self, Int32) -> Self
+pub fn Style::max_width(Self, String) -> Self
+pub fn Style::min_height(Self, String) -> Self
+pub fn Style::min_width(Self, String) -> Self
+pub fn Style::new() -> Self
+pub fn Style::opacity(Self, Double) -> Self
+pub fn Style::overflow(Self, String) -> Self
+pub fn Style::padding(Self, Int32) -> Self
+pub fn Style::padding_xy(Self, Int32, Int32) -> Self
+pub fn Style::pct(Self, String, Double) -> Self
+pub fn Style::position(Self, String) -> Self
+pub fn Style::px(Self, String, Int32) -> Self
+pub fn Style::radius(Self, Int32) -> Self
+pub fn Style::raw(Self, String, String) -> Self
+pub fn Style::set(Self, String, String) -> Self
+pub fn Style::width(Self, String) -> Self
+
+pub struct TextSearch {
+  id : Int32
+}
+pub fn TextSearch::active(Self) -> Int32
+pub fn TextSearch::go_to(Self, Int32) -> Unit
+pub fn TextSearch::new(options? : String) -> Self
+pub fn TextSearch::next(Self) -> Unit
+pub fn TextSearch::previous(Self) -> Unit
+pub fn TextSearch::set_case_sensitive(Self, Bool) -> Unit
+pub fn TextSearch::set_query(Self, String) -> Unit
+pub fn TextSearch::set_whole_word(Self, Bool) -> Unit
+pub fn TextSearch::spec(Self) -> String
+pub fn TextSearch::total(Self) -> Int32
+
+pub struct UpdateInfo {
+  id : Int32
+  version : String
+  current : String
+  notes : String
+  url : String
+  platform : String
+  installable : Bool
+  reason : String
+}
+pub fn UpdateInfo::download(Self, (Int32, Int32) -> Unit, (Bool, String) -> Unit) -> Unit
+pub fn UpdateInfo::install(Self, (Bool, String) -> Unit, relaunch? : Bool) -> Unit
+
+// Type aliases
+
+// Traits

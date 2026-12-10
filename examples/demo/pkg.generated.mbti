@@ -1,0 +1,93 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "gmlewis/gpuix-svelte/examples/demo"
+
+import {
+  "gmlewis/gpuix-svelte",
+}
+
+// Values
+pub fn accent_colour(String) -> String
+
+pub fn demo_text() -> String
+
+pub fn palette(String) -> Palette
+
+// Errors
+
+// Types and methods
+pub struct App {
+  mut tab : Int32
+  mut count : Int32
+  todos : Array[Todo]
+  mut draft : String
+  mut filter : Int32
+  mut search : String
+  mut theme : String
+  mut accent : String
+  mut modal : Bool
+  mut menu : Bool
+  mut timer_ms : Int32
+  mut timer_id : Int32
+  mut laps : Array[Int32]
+  mut logs : Array[String]
+  mut selection : String
+  mut aux_flip : Bool
+  mut progress : Int32
+  mut font_scale : Int32
+  mut focus_dim : Bool
+  mut overlay : String
+  mut update : @gpuix-svelte.UpdateInfo?
+  mut update_state : String
+  mut media_narrow : Bool
+  mut last_width : Int32
+  mut last_height : Int32
+  mut toast : String
+  mut picks : String
+  mut show_welcome : Bool
+}
+pub fn App::accent_color(Self) -> String
+pub fn App::add_todo(Self) -> Unit
+pub fn App::check_updates(Self) -> Unit
+pub fn App::cycle_overlay(Self) -> Unit
+pub fn App::cycle_theme(Self) -> Unit
+pub fn App::delete_todo(Self, Int32) -> Unit
+pub fn App::lap(Self) -> Unit
+pub fn App::log(Self, String) -> Unit
+pub fn App::new() -> Self
+pub fn App::nudge_font(Self, Int32) -> Unit
+pub fn App::nudge_progress(Self, Int32) -> Unit
+pub fn App::open_todos(Self) -> Int32
+pub fn App::pick_files(Self) -> Unit
+pub fn App::reset_timer(Self) -> Unit
+pub fn App::search_matches(Self) -> Int32
+pub fn App::set_accent(Self, String) -> Unit
+pub fn App::set_theme(Self, String) -> Unit
+pub fn App::toggle_focus_dim(Self) -> Unit
+pub fn App::toggle_timer(Self) -> Unit
+pub fn App::toggle_todo(Self, Int32) -> Unit
+pub fn App::update_metrics(Self) -> Unit
+pub fn App::view(Self) -> @gpuix-svelte.Node
+
+pub struct Palette {
+  surface : String
+  raised : String
+  sunken : String
+  ink : String
+  dim : String
+  faint : String
+  line : String
+  accent : String
+  accent_ink : String
+  success : String
+  warning : String
+  danger : String
+}
+
+pub struct Todo {
+  title : String
+  mut done : Bool
+}
+
+// Type aliases
+
+// Traits
