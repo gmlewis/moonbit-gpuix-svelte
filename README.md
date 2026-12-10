@@ -1,5 +1,7 @@
 # gmlewis/gpuix-svelte (experimental)
 
+![MoonBit × gpuix-svelte mascot](assets/moonbit-gpuix-mascot.png)
+
 MoonBit bindings for [`gpuix-svelte`](https://github.com/khromov/gpuix-svelte):
 build native desktop apps in MoonBit, rendered by GPUI (Zed's GPU-accelerated
 UI framework) through Svelte, and run them with [Bun](https://bun.sh).
@@ -30,7 +32,7 @@ MoonBit view ──to_json──▶ Svelte host ──gpuix-svelte──▶ GPUI
    description of the tree and renders it recursively with `<svelte:element>`
    and the four gpuix-svelte components.
 3. The host attaches GPUI events with `renderer.addEventListener`; each event
-   carries the node's path, is serialised, and is dispatched to the MoonBit
+   carries the node's path, is serialized, and is dispatched to the MoonBit
    handler registered while that node was built.
 4. Handlers mutate MoonBit state, `notify()` bumps the host's Svelte state, and
    the next `view()` rebuilds the tree.
@@ -64,6 +66,23 @@ Run the demo's MoonBit self-tests (headless, macOS/Windows):
 ```bash
 bun run demo:test
 ```
+
+## Package the demo as a desktop app
+
+`assets/moonbit-gpuix-mascot.png` is the demo's icon: the mascot on a rounded
+tile, which macOS turns into `AppIcon.icns` during the build.
+
+```bash
+bun run app        # builds the .app and opens it
+# or, separately:
+bun run app:build
+open "dist/MoonBit gpuix-svelte Demo.app"
+```
+
+The `.app` carries the icon, so the Dock and the minimized window use the
+mascot instead of a generic executable icon. macOS reads a process's Dock icon
+from its bundle, so a development run (`bun run demo`) still shows the
+launcher's icon; the packaged app is what fixes it.
 
 ## Use the package
 
@@ -213,8 +232,9 @@ element is still outside the artificial viewport.
   can shift paths between renders; the demo keeps node structure stable.
 - Only the fields above are copied out of `GpuixEvent`; use `raw_call` if you
   need a handler on a renderer-internal event that is not exposed.
-- Packaging a self-contained executable needs a Bun build entry. `build_app`
-  exposes `gpuix-svelte/build`, but the demo does not ship one.
+- Packaging uses Bun: `bun run app:build` produces the self-contained `.app`
+  with the mascot icon. Development runs do not have a bundle, so macOS shows
+  the launcher's Dock icon there.
 - Hot reload only applies to `.svelte` files; the MoonBit side needs a rebuild
   and restart.
 
@@ -222,7 +242,7 @@ element is still outside the artificial viewport.
 
 ```
 moon.mod, moon.pkg          MoonBit module `gmlewis/gpuix-svelte`
-node.mbt                    virtual tree, attributes, serialisation
+node.mbt                    virtual tree, attributes, serialization
 style.mbt                   CSS-text style builder
 event.mbt                   GpuixEvent parsing and actions
 ffi.mbt                     extern "js" declarations
@@ -236,6 +256,9 @@ runtime/host.svelte         the recursive Svelte host
 runtime/run.ts              launcher for a normal run
 runtime/test-bootstrap.ts   synchronous launcher for headless tests
 examples/demo/              the demo app and its self-tests
+examples/demo/standalone.ts package entry that carries the app metadata/icon
+scripts/build-app.ts        copies the MoonBit output and runs gpuix-svelte/build
+assets/                     the mascot/app icon (1024×1024)
 ```
 
 Apache-2.0.

@@ -254,7 +254,7 @@ pub fn code_view(source : String, language~ : String = "") -> Node {
 }
 
 ///|
-/// A `markdown` primitive. `source` is GitHub-flavoured markdown.
+/// A `markdown` primitive. `source` is GitHub-flavored markdown.
 pub fn markdown_view(source : String) -> Node {
   el("markdown").attr("source", source)
 }

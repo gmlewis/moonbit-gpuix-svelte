@@ -285,12 +285,12 @@ fn App::widgets_page(self : App, p : Palette) -> @gpuix.Node {
   for pair in self.filtered_todos() {
     let (index, todo) = pair
     let mark = if todo.done { "☑" } else { "☐" }
-    let title_colour = if todo.done { p.faint } else { p.ink }
+    let title_color = if todo.done { p.faint } else { p.ink }
     let toggle = @gpuix.el("button")
       .attr("hitbox", "self")
       .test_id("todo-toggle-" + index.to_string())
       .on_click(fn(_) { self.toggle_todo(index) })
-      .child(text_node(mark + "  " + todo.title, title_colour, size=13))
+      .child(text_node(mark + "  " + todo.title, title_color, size=13))
       .sty(
         st()
         .grow(1.0)

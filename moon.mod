@@ -15,7 +15,7 @@ readme = "README.md"
 
 repository = "https://github.com/gmlewis/learn-gpuix-svelte"
 
-license = "MIT"
+license = "Apache-2.0"
 
 keywords = [ "gpuix", "svelte", "gpui", "desktop", "gui", "ffi", "bun" ]
 

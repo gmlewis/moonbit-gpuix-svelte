@@ -252,8 +252,9 @@ pub struct MountOptions {
   mut app_name : String
   mut app_identifier : String
   mut app_version : String
+  mut app_icon : String
 }
-pub fn MountOptions::app(Self, String, String, version? : String) -> Self
+pub fn MountOptions::app(Self, String, String, version? : String, icon? : String) -> Self
 pub fn MountOptions::auto_start(Self, Bool) -> Self
 pub fn MountOptions::debug_overlay(Self, String) -> Self
 pub fn MountOptions::default() -> Self

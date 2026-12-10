@@ -53,7 +53,7 @@ bunx gpuix-svelte --bun runtime/run.ts \
 
 **Settings**
 - dark / light / nord themes through inline palettes and `set_css_vars`
-- accent colours
+- accent colors
 - font scale
 - window title, fullscreen, minimise, zoom
 - debug overlay cycle and keyboard focus dim

@@ -151,8 +151,8 @@ pub fn palette(name : String) -> Palette {
 }
 
 ///|
-/// The accent colours the Settings page offers.
-pub fn accent_colour(name : String) -> String {
+/// The accent colors the Settings page offers.
+pub fn accent_hex(name : String) -> String {
   match name {
     "emerald" => "#34d399"
     "amber" => "#fbbf24"
@@ -163,12 +163,47 @@ pub fn accent_colour(name : String) -> String {
 }
 
 ///|
+/// The ink color that stays readable on an accent background.
+pub fn accent_ink(name : String, fallback : String) -> String {
+  match name {
+    "emerald" => "#062e1f"
+    "amber" => "#3a2a00"
+    "rose" => "#3b0a14"
+    "sky" => "#062a3a"
+    "indigo" => "#0b0b0d"
+    _ => fallback
+  }
+}
+
+///|
 /// The effective accent: the chosen accent, or the theme's own.
 pub fn App::accent_color(self : App) -> String {
   if self.accent == "theme" {
     palette(self.theme).accent
   } else {
-    accent_colour(self.accent)
+    accent_hex(self.accent)
+  }
+}
+
+///|
+/// The active palette: the theme's colors with the chosen accent applied.
+/// Every view uses this so an accent change recolors the whole app, not just
+/// the CSS variables.
+pub fn App::palette(self : App) -> Palette {
+  let base = palette(self.theme)
+  {
+    surface: base.surface,
+    raised: base.raised,
+    sunken: base.sunken,
+    ink: base.ink,
+    dim: base.dim,
+    faint: base.faint,
+    line: base.line,
+    accent: self.accent_color(),
+    accent_ink: accent_ink(self.accent, base.accent_ink),
+    success: base.success,
+    warning: base.warning,
+    danger: base.danger,
   }
 }
 
@@ -183,17 +218,17 @@ pub fn App::log(self : App, message : String) -> Unit {
 
 ///|
 /// Switches theme, updating the host's CSS variables as well as the inline
-/// palette, so both `var(--x)` and inline colours follow.
+/// palette, so both `var(--x)` and inline colors follow.
 pub fn App::set_theme(self : App, name : String) -> Unit {
   self.theme = name
-  let p = palette(name)
+  let p = self.palette()
   @gpuix.set_css_vars([
     ("surface", p.surface),
     ("surface-raised", p.raised),
     ("ink", p.ink),
     ("ink-dim", p.dim),
     ("line", p.line),
-    ("accent", self.accent_color()),
+    ("accent", p.accent),
     ("accent-ink", p.accent_ink),
     ("tooltip-surface", p.raised),
     ("tooltip-ink", p.ink),
@@ -221,7 +256,8 @@ pub fn App::cycle_theme(self : App) -> Unit {
 /// Switches accent.
 pub fn App::set_accent(self : App, name : String) -> Unit {
   self.accent = name
-  @gpuix.set_css_var("accent", self.accent_color())
+  let p = self.palette()
+  @gpuix.set_css_vars([("accent", p.accent), ("accent-ink", p.accent_ink)])
   self.log("accent → " + name)
   @gpuix.notify()
 }
@@ -375,7 +411,7 @@ pub fn App::pick_files(self : App) -> Unit {
     "{\"files\":true,\"multiple\":true,\"prompt\":\"Pick files\"}",
     fn(paths) {
       if paths.length() == 0 {
-        self.picks = "cancelled"
+        self.picks = "canceled"
       } else {
         self.picks = paths.join(", ")
         self.log("picked " + paths.length().to_string() + " file(s)")

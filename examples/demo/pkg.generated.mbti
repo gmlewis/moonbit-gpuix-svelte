@@ -6,7 +6,9 @@ import {
 }
 
 // Values
-pub fn accent_colour(String) -> String
+pub fn accent_hex(String) -> String
+
+pub fn accent_ink(String, String) -> String
 
 pub fn demo_text() -> String
 
@@ -57,6 +59,7 @@ pub fn App::new() -> Self
 pub fn App::nudge_font(Self, Int32) -> Unit
 pub fn App::nudge_progress(Self, Int32) -> Unit
 pub fn App::open_todos(Self) -> Int32
+pub fn App::palette(Self) -> Palette
 pub fn App::pick_files(Self) -> Unit
 pub fn App::reset_timer(Self) -> Unit
 pub fn App::search_matches(Self) -> Int32

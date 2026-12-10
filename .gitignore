@@ -1,3 +1,4 @@
 _build/
 node_modules/
-examples/demo/_build/
+dist/
+examples/demo/demo.generated.js

@@ -9,7 +9,9 @@
     "check": "moon check --target js",
     "demo": "moon build --target js && bunx gpuix-svelte --bun runtime/run.ts _build/js/debug/build/examples/demo/demo.js",
     "demo:release": "moon build --target js --release && bunx gpuix-svelte --bun runtime/run.ts _build/js/release/build/examples/demo/demo.js",
-    "demo:test": "moon build --target js && bunx gpuix-svelte --bun runtime/test-bootstrap.ts _build/js/debug/build/examples/demo/demo.js"
+    "demo:test": "moon build --target js && bunx gpuix-svelte --bun runtime/test-bootstrap.ts _build/js/debug/build/examples/demo/demo.js",
+    "app:build": "moon build --target js --release && bun scripts/build-app.ts",
+    "app": "bun run app:build && open \"dist/MoonBit gpuix-svelte Demo.app\""
   },
   "dependencies": {
     "gpuix-svelte": "^0.6.0"

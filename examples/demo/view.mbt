@@ -37,12 +37,12 @@ fn spacer() -> @gpuix.Node {
 ///|
 fn text_node(
   text : String,
-  colour : String,
+  color : String,
   size~ : Int32 = 13,
   weight~ : Int32 = 400,
 ) -> @gpuix.Node {
   @gpuix.text_view(text).sty(
-    st().color(colour).font_size(size).font_weight(weight),
+    st().color(color).font_size(size).font_weight(weight),
   )
 }
 
@@ -172,13 +172,13 @@ fn quiet_button(
 }
 
 ///|
-fn pill(p : Palette, value : String, colour : String) -> @gpuix.Node {
+fn pill(p : Palette, value : String, color : String) -> @gpuix.Node {
   @gpuix.text_view(value).sty(
     st()
     .padding_xy(8, 2)
     .radius(999)
     .bg(p.sunken)
-    .color(colour)
+    .color(color)
     .font_size(11)
     .font_weight(600),
   )
@@ -207,7 +207,7 @@ fn stat_card(
 /// The root view.
 pub fn App::view(self : App) -> @gpuix.Node {
   self.update_metrics()
-  let p = palette(self.theme)
+  let p = self.palette()
   let root = @gpuix.el("div")
     .sty(
       st()

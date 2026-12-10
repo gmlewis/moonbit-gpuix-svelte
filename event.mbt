@@ -1,6 +1,6 @@
 // Events GPUI reports, as MoonBit sees them.
 //
-// The host serialises the relevant fields of a `GpuixEvent` to JSON and hands
+// The host serializes the relevant fields of a `GpuixEvent` to JSON and hands
 // them to the event dispatcher. Handlers can ask for the event to be prevented
 // or stopped; the host applies the answer to the real GPUI event afterwards.
 

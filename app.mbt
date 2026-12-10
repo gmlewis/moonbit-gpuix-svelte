@@ -20,6 +20,7 @@ pub struct MountOptions {
   mut app_name : String
   mut app_identifier : String
   mut app_version : String
+  mut app_icon : String
 }
 
 ///|
@@ -43,6 +44,7 @@ pub fn MountOptions::default() -> MountOptions {
     app_name: "",
     app_identifier: "",
     app_version: "",
+    app_icon: "",
   }
 }
 
@@ -165,10 +167,12 @@ pub fn MountOptions::app(
   name : String,
   identifier : String,
   version~ : String = "",
+  icon~ : String = "",
 ) -> MountOptions {
   self.app_name = name
   self.app_identifier = identifier
   self.app_version = version
+  self.app_icon = icon
   self
 }
 
@@ -184,7 +188,7 @@ pub fn MountOptions::auto_start(
 }
 
 ///|
-/// Serialises the options to the JSON the runtime expects.
+/// Serializes the options to the JSON the runtime expects.
 pub fn MountOptions::to_json(self : MountOptions) -> String {
   let fields = Map([])
   fields.set("title", @json.Json::string(self.window_title))
@@ -206,7 +210,10 @@ pub fn MountOptions::to_json(self : MountOptions) -> String {
   if self.root_style != "" {
     fields.set("rootStyle", @json.Json::string(self.root_style))
   }
-  if self.app_name != "" || self.app_identifier != "" || self.app_version != "" {
+  if self.app_name != "" ||
+    self.app_identifier != "" ||
+    self.app_version != "" ||
+    self.app_icon != "" {
     let app = Map([])
     if self.app_name != "" {
       app.set("name", @json.Json::string(self.app_name))
@@ -216,6 +223,9 @@ pub fn MountOptions::to_json(self : MountOptions) -> String {
     }
     if self.app_version != "" {
       app.set("version", @json.Json::string(self.app_version))
+    }
+    if self.app_icon != "" {
+      app.set("icon", @json.Json::string(self.app_icon))
     }
     fields.set("app", @json.Json::object(app))
   }
