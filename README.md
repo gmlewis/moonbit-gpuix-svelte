@@ -2,87 +2,46 @@
 
 ![MoonBit × gpuix-svelte mascot](assets/moonbit-gpuix-mascot.png)
 
-MoonBit bindings for [`gpuix-svelte`](https://github.com/khromov/gpuix-svelte):
-build native desktop apps in MoonBit, rendered by GPUI (Zed's GPU-accelerated
+MoonBit bindings for [`gpuix-svelte`](https://github.com/khromov/gpuix-svelte).
+Build native desktop apps in MoonBit, rendered by GPUI (Zed's GPU-accelerated
 UI framework) through Svelte, and run them with [Bun](https://bun.sh).
 
-This package is deliberately small and experimental. It gives MoonBit:
+The package provides:
 
-- a tiny virtual-tree DSL (`div`, `text`, `button`, `input`, `img`, `code`,
+- a small virtual-tree DSL (`div`, `text`, `button`, `input`, `img`, `code`,
   `markdown`, `diff`, ...);
 - the gpuix-svelte components (`Scroller`, `Portal`, `Tooltip`, `Popover`);
-- the app-facing native API (window, focus, images, fonts, CSS variables,
-  keyboard and selection events, media queries, debug overlays);
+- window, focus, image, font, CSS-variable, keyboard, selection, media-query
+  and debug-overlay bindings;
 - update, build, headless-test and automation helpers;
-- `raw_call` as an escape hatch for every other export.
+- `raw_call` as an escape hatch for any other export.
 
-The demo in [`examples/demo`](examples/demo) is a five-page desktop app that
-exercises nearly all of it.
-
-## Architecture
-
-```
-MoonBit view ──to_json──▶ Svelte host ──gpuix-svelte──▶ GPUI window
-     ▲                        │
-     └──── event JSON ────────┘
-```
-
-1. `@gpuix.mount(view)` registers two closures with `runtime/bootstrap.ts`.
-2. A Svelte host component (`runtime/host.svelte`) asks MoonBit for a JSON
-   description of the tree and renders it recursively with `<svelte:element>`
-   and the four gpuix-svelte components.
-3. The host attaches GPUI events with `renderer.addEventListener`; each event
-   carries the node's path, is serialized, and is dispatched to the MoonBit
-   handler registered while that node was built.
-4. Handlers mutate MoonBit state, `notify()` bumps the host's Svelte state, and
-   the next `view()` rebuilds the tree.
-
-The FFI is one file, [`ffi.mbt`](ffi.mbt); the matching JavaScript lives in
-[`runtime/bootstrap.ts`](runtime/bootstrap.ts), so the two sides are easy to
-audit together.
+The reference app is the five-page demo in
+[`examples/demo`](examples/demo).
 
 ## Requirements
 
-- MoonBit `moon` with the `js` backend (`moon 0.1.2026xxxx` or newer).
-- Bun >= 1.4 — the package manager, runtime, test runner and `.svelte` loader.
-- macOS or Windows for the headless renderer; Linux can run a real window with
-  `gpuix-svelte/automation` instead.
+- MoonBit `moon` with the `js` backend.
+- Bun >= 1.4 (the package manager, runtime, test runner and `.svelte` loader).
+- macOS or Windows for the headless renderer. Linux can run a real window with
+  `gpuix-svelte/automation`.
 
-## Run the demo
+## Commands
 
 ```bash
 bun install
-bun run demo               # builds, then opens the native window
+bun run demo               # build and open the native window
+bun run demo:release       # release build
+bun run demo:test          # build and run the demo's headless self-tests
+bun run app                # build the .app and open it
+bun run app:build          # build dist/MoonBit gpuix-svelte Demo.app
+bun run build              # moon build --target js
+bun run build:release      # moon build --target js --release
+bun run check              # moon check --target js
 ```
 
-Screenshots during development:
-
-```bash
-GPUIX_SCREENSHOT=/tmp/moonbit-demo.png bun run demo
-```
-
-Run the demo's MoonBit self-tests (headless, macOS/Windows):
-
-```bash
-bun run demo:test
-```
-
-## Package the demo as a desktop app
-
-`assets/moonbit-gpuix-mascot.png` is the demo's icon: the mascot on a rounded
-tile, which macOS turns into `AppIcon.icns` during the build.
-
-```bash
-bun run app        # builds the .app and opens it
-# or, separately:
-bun run app:build
-open "dist/MoonBit gpuix-svelte Demo.app"
-```
-
-The `.app` carries the icon, so the Dock and the minimized window use the
-mascot instead of a generic executable icon. macOS reads a process's Dock icon
-from its bundle, so a development run (`bun run demo`) still shows the
-launcher's icon; the packaged app is what fixes it.
+Set `GPUIX_SCREENSHOT=/tmp/moonbit-demo.png` when running the demo to write a
+screenshot.
 
 ## Use the package
 
@@ -117,11 +76,39 @@ let options = @gpuix.MountOptions::default()
 @gpuix.mount(view, options=options)
 ```
 
-Build the app for a real window with Bun through the `gpuix-svelte` bin:
+Build and run it through Bun and the `gpuix-svelte` launcher. Replace the
+compiled entry with the output of your `moon build`:
 
 ```bash
 bunx gpuix-svelte --bun runtime/run.ts _build/js/debug/build/examples/demo/demo.js
 ```
+
+The JavaScript half of the binding lives in `runtime/`:
+`bootstrap.ts` installs the bridge, `host.svelte` renders the tree, and
+`run.ts` imports the compiled MoonBit entry. A consuming project needs those
+runtime files (or its own equivalent) plus the same `moon.pkg` import used by
+the demo.
+
+## Architecture
+
+```
+MoonBit view ──to_json──▶ Svelte host ──gpuix-svelte──▶ GPUI window
+     ▲                        │
+     └──── event JSON ────────┘
+```
+
+1. `@gpuix.mount(view)` registers closures with `runtime/bootstrap.ts`.
+2. The Svelte host (`runtime/host.svelte`) asks MoonBit for a JSON description
+   of the tree and renders it recursively with `<svelte:element>` and the
+   gpuix-svelte components.
+3. GPUI events are attached with `renderer.addEventListener`. Each event
+   carries the node's path and is dispatched to the handler registered while
+   that node was built.
+4. Handlers mutate MoonBit state; `notify()` bumps the host's Svelte state and
+   the next `view()` rebuilds the tree.
+
+The FFI is one file, [`ffi.mbt`](ffi.mbt). Its JavaScript counterpart is
+[`runtime/bootstrap.ts`](runtime/bootstrap.ts).
 
 ## API surface
 
@@ -144,15 +131,15 @@ bunx gpuix-svelte --bun runtime/run.ts _build/js/debug/build/examples/demo/demo.
 | Escape hatch | `raw_call(name, args_json)`, `raw_call_async` |
 
 Anything exported by `gpuix-svelte` that is not wrapped above is reachable
-through `raw_call`. Low-level renderer internals (`set_native`, `commit`,
-`create_root`, `dispatch`, ...) are intentionally not part of the normal API;
-the host owns them.
+through `raw_call`. Renderer internals (`set_native`, `commit`,
+`create_root`, `dispatch`, ...) are owned by the host and intentionally not
+part of the public API.
 
-## Styling notes
+## Styling
 
 MoonBit produces CSS text, not the renderer's internal style objects.
-`Style::new()` has helpers for common properties, plus `set`, `px`, `pct`,
-`raw`, and the pseudo-state builders `hover_decl`, `active_decl` and
+`Style::new()` provides helpers for common properties plus `set`, `px`, `pct`,
+`raw`, and the pseudo-state builders `hover_decl`, `active_decl`,
 `focus_decl`.
 
 ```moonbit
@@ -168,14 +155,13 @@ let s = @gpuix.Style::new()
   .focus_decl("outline-width", "2px")
 ```
 
-Layout follows GPUI: flexbox, logical pixels, `width`/`height` percentages
-only where the renderer supports them. Unlike CSS, the flexbox chain needs
-`min-width: 0` / `min-height: 0` on shrinking columns, and a definite height on
-the root (the demo sizes it from `window_size()`).
+Layout follows GPUI: flexbox, logical pixels, and percentage `width`/`height`
+only where the renderer supports them. Unlike CSS, shrinking flex columns need
+`min-width: 0` / `min-height: 0`, and the root needs a definite height.
 
 ## Events
 
-Handlers take an `Event`:
+Handlers receive an `Event`:
 
 ```moonbit
 @my_button.on_click(fn (event) {
@@ -185,30 +171,30 @@ Handlers take an `Event`:
 })
 ```
 
-Reads: `key`, `key_char`, `value`, `button`, `x`, `y`, `delta_x`, `delta_y`,
+Fields: `key`, `key_char`, `value`, `button`, `x`, `y`, `delta_x`, `delta_y`,
 `editing`, `is_held`, `shift`, `ctrl`, `alt`, `cmd`, `paths`. Call
 `event.prevent_default()` or `event.stop_propagation()` to apply the matching
 action on the real GPUI event.
 
-Mouse events do not bubble in GPUI, and clickable elements need a background
-or `hitbox="self"` to be hit; the demo's `primary_button`, `ghost_button` and
-cards show the pattern.
+Mouse events do not bubble in GPUI. A clickable element needs a background or
+`hitbox="self"` to be hit.
 
-Calls that take a node — `focus_element`, `scroll_into_view`, `set_image`,
-`set_image_pixels`, `focus_next_within`, ... — accept either a tree path
-(`"0.2.1"`, the same id the JSON uses) or `"#testId"` for an element that has a
-`test_id`. The host registers both forms when the element attaches.
+Calls that take a node (`focus_element`, `scroll_into_view`, `set_image`,
+`set_image_pixels`, `focus_next_within`, ...) accept either a tree path
+(`"0.2.1"`, the id used in the JSON) or `"#testId"` for an element with a
+`test_id`. Both forms are registered when the element attaches.
 
 ## Headless tests
 
-The demo runs its own tests through `runtime/test-bootstrap.ts`, which mounts
-the real host with `@gpuix/test` and makes the test calls synchronous:
+The demo uses `runtime/test-bootstrap.ts`, which mounts the real host with
+`@gpuix/test` and makes test calls synchronous:
 
 ```moonbit
 fn main {
   if @gpuix.is_test_mode() {
     let app = App::new()
-    @gpuix.mount(fn () { app.view() }, options=@gpuix.MountOptions::default().auto_start(false))
+    @gpuix.mount(fn () { app.view() },
+      options=@gpuix.MountOptions::default().auto_start(false))
     @gpuix.test_mount(width=1180, height=520)
     @gpuix.test_settle()
     @gpuix.test_click("plus")
@@ -219,24 +205,35 @@ fn main {
 }
 ```
 
-The macOS headless viewport caps at 538 px tall; the demo's test helper scrolls
-a target into view and falls back to dispatching the event directly when the
-element is still outside the artificial viewport.
+The macOS headless viewport caps at 538 px tall. Scroll the target into view
+or dispatch the event directly when it is outside that viewport.
+
+## Packaging
+
+`bun run app:build` produces a self-contained `.app`:
+
+```bash
+bun run app:build
+open "dist/MoonBit gpuix-svelte Demo.app"
+```
+
+The icon comes from `assets/moonbit-gpuix-mascot.png`, which macOS converts to
+`AppIcon.icns`. A development run (`bun run demo`) has no bundle and therefore
+shows the launcher's Dock icon; the packaged app shows the mascot.
 
 ## Limitations
 
-- Desktop only: the runtime imports `gpuix-svelte/update` (and its `node:*`
-  dependencies) eagerly, so browser and wasm targets are out of scope.
-- Experimental: the bridge protocol (JSON tree, path-keyed handlers) may change.
-- The host uses the path of a node as its event id. Unkeyed conditional lists
-  can shift paths between renders; the demo keeps node structure stable.
-- Only the fields above are copied out of `GpuixEvent`; use `raw_call` if you
-  need a handler on a renderer-internal event that is not exposed.
-- Packaging uses Bun: `bun run app:build` produces the self-contained `.app`
-  with the mascot icon. Development runs do not have a bundle, so macOS shows
-  the launcher's Dock icon there.
-- Hot reload only applies to `.svelte` files; the MoonBit side needs a rebuild
+- Desktop only. The runtime imports `gpuix-svelte/update` and its `node:*`
+  dependencies eagerly, so browser and wasm targets are out of scope.
+- The bridge protocol (JSON tree, path-keyed handlers) may change.
+- Node paths are event ids. Unkeyed conditional lists can shift paths between
+  renders; keep structure stable.
+- Only the event fields listed above are copied out of `GpuixEvent`; use
+  `raw_call` for anything else.
+- Hot reload applies to `.svelte` files only. MoonBit changes need a rebuild
   and restart.
+- Packaging requires Bun. The packaged app is self-contained, but development
+  runs are not.
 
 ## Layout
 
@@ -251,16 +248,16 @@ api.mbt                     window, renderer, media, search, timers
 components.mbt              Scroller/Portal/Tooltip/Popover constructors
 update.mbt, build.mbt       update and build bindings
 test.mbt, automation.mbt    test harness and automation bindings
-runtime/bootstrap.ts        the JavaScript half of the FFI
-runtime/host.svelte         the recursive Svelte host
+runtime/bootstrap.ts        JavaScript half of the FFI
+runtime/host.svelte         recursive Svelte host
 runtime/run.ts              launcher for a normal run
 runtime/test-bootstrap.ts   synchronous launcher for headless tests
-examples/demo/              the demo app and its self-tests
-examples/demo/standalone.ts package entry that carries the app metadata/icon
 scripts/build-app.ts        copies the MoonBit output and runs gpuix-svelte/build
-test-all.sh                 fmt/info, tests
-update.sh                   install, registry update, fmt/info, tests
-assets/                     the mascot/app icon (1024×1024)
+examples/demo/              demo app and its self-tests
+examples/demo/standalone.ts package entry with app metadata and icon
+test-all.sh                 format/info and tests
+update.sh                   install, registry update, format/info, tests
+assets/                     mascot/app icon (1024×1024)
 ```
 
 Apache-2.0.
