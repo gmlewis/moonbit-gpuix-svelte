@@ -58,6 +58,8 @@ pub fn focused_test_id() -> String
 
 pub fn generate_keys() -> String
 
+pub fn get_version() -> String
+
 pub fn gpui_events() -> Array[String]
 
 pub fn img(String, width? : Int32, height? : Int32) -> Node

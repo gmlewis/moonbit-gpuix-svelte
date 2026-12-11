@@ -1,0 +1,106 @@
+name: check
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+  # daily-tests.yml calls this workflow on its daily schedule, so the build
+  # steps are maintained in exactly one place.
+  workflow_call:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # The package's preferred target is js, so the MoonBit checks run on Linux
+  # with the node runtime that `moon test --target js` uses.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: cache MoonBit toolchain and dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.moon
+            .mooncakes
+          key: ${{ runner.os }}-moon-${{ hashFiles('moon.mod') }}
+          restore-keys: |
+            ${{ runner.os }}-moon-
+
+      - name: install MoonBit
+        run: |
+          /bin/bash -c "$(curl -fsSL https://cli.moonbitlang.com/install/unix.sh)"
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: moon version
+        run: |
+          moon version --all
+          moonrun --version
+
+      - name: moon update
+        run: moon update
+
+      - name: moon check
+        run: moon check --target js
+
+      - name: moon info
+        run: |
+          moon info
+          git diff --exit-code
+
+      - name: moon test
+        run: moon test -j 12 --target js --deny-warn
+
+      - name: format check
+        run: moon fmt --check
+
+  # The demo's self-tests drive the real headless GPUI renderer through Bun.
+  # gpuix-svelte's headless renderer supports macOS and Windows only.
+  demo:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: cache MoonBit toolchain and dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.moon
+            .mooncakes
+          key: ${{ runner.os }}-moon-${{ hashFiles('moon.mod') }}
+          restore-keys: |
+            ${{ runner.os }}-moon-
+
+      - name: install MoonBit
+        run: |
+          /bin/bash -c "$(curl -fsSL https://cli.moonbitlang.com/install/unix.sh)"
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+
+      - name: install Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      - name: moon version
+        run: |
+          moon version --all
+          moonrun --version
+
+      - name: moon update
+        run: moon update
+
+      - name: bun install
+        run: bun install --frozen-lockfile
+
+      - name: demo headless self-tests
+        run: bun run demo:test
