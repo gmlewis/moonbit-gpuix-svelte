@@ -13,7 +13,7 @@ preferred_target = "js"
 
 readme = "README.md"
 
-repository = "https://github.com/gmlewis/learn-gpuix-svelte"
+repository = "https://github.com/gmlewis/moonbit-gpuix-svelte"
 
 license = "Apache-2.0"
 
